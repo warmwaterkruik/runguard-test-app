@@ -1,0 +1,14 @@
+# RunGuard config for Phase 11 local validation.
+version: 1
+scope:
+  allow_paths: ["src/"]
+  deny_paths: []
+behavior:
+  on_not_reproducible: draft_pr
+  reproduce_first: true
+  reproduction_timebox_minutes: 10
+pull_requests:
+  labels: ["runguard"]
+  draft_by_default: true
+notifications:
+  email_on_pr_opened: true

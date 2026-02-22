@@ -1,0 +1,12 @@
+{
+  "name": "runguard-phase11-test-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal test app for RunGuard Phase 11 local validation (ingest → repro → PR).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test src/**/*.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
