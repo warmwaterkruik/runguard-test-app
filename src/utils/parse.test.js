@@ -11,4 +11,9 @@ describe('parseJSON', () => {
     const result = parseJSON('not valid json');
     assert.strictEqual(result, null);
   });
+
+  it('should return null for undefined input', () => {
+    const result = parseJSON(undefined);
+    assert.strictEqual(result, null);
+  });
 });
