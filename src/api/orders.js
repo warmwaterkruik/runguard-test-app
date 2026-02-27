@@ -3,7 +3,10 @@
  */
 function getOrder(id) {
   if (typeof id !== 'string') {
-    throw new TypeError('Order ID must be a string');
+    if (id == null || (typeof id !== 'number' && typeof id !== 'bigint')) {
+      throw new TypeError('Order ID must be a string');
+    }
+    id = String(id);
   }
   return { id, total: 0 };
 }

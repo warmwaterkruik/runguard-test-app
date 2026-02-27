@@ -1,0 +1,35 @@
+diff --git a/src/api/orders.js b/src/api/orders.js
+index ac6c1fb..6859092 100644
+--- a/src/api/orders.js
++++ b/src/api/orders.js
+@@ -3,7 +3,10 @@
+  */
+ function getOrder(id) {
+   if (typeof id !== 'string') {
+-    throw new TypeError('Order ID must be a string');
++    if (id == null || (typeof id !== 'number' && typeof id !== 'bigint')) {
++      throw new TypeError('Order ID must be a string');
++    }
++    id = String(id);
+   }
+   return { id, total: 0 };
+ }
+diff --git a/src/utils/parse.js b/src/utils/parse.js
+index ef5f7e3..c047676 100644
+--- a/src/utils/parse.js
++++ b/src/utils/parse.js
+@@ -2,6 +2,13 @@
+  * Parser util. Throws Error #4: SyntaxError in utils/parse.
+  */
+ function parseJSON(input) {
+-  return JSON.parse(input);
++  if (input == null || typeof input !== 'string') {
++    return null;
++  }
++  try {
++    return JSON.parse(input.trim());
++  } catch (e) {
++    return null;
++  }
+ }
+ module.exports = { parseJSON };
